@@ -43,12 +43,10 @@ class BannerController {
 
 			// Проверяем, что файлы загружены
 			if (!req.files || !req.files.imgDesktop || !req.files.imgMobile) {
-				return res
-					.status(400)
-					.json({
-						message:
-							'Необходимо загрузить изображения для десктопа и мобильного устройства',
-					})
+				return res.status(400).json({
+					message:
+						'Необходимо загрузить изображения для десктопа и мобильного устройства',
+				})
 			}
 
 			const imgDesktop = req.files.imgDesktop
@@ -56,21 +54,17 @@ class BannerController {
 
 			// Валидация файлов
 			if (!validateImageFile(imgDesktop)) {
-				return res
-					.status(400)
-					.json({
-						message:
-							'Неверный файл изображения для десктопа. Пожалуйста, загрузите валидное изображение JPEG, PNG или WebP.',
-					})
+				return res.status(400).json({
+					message:
+						'Неверный файл изображения для десктопа. Пожалуйста, загрузите валидное изображение JPEG, PNG или WebP.',
+				})
 			}
 
 			if (!validateImageFile(imgMobile)) {
-				return res
-					.status(400)
-					.json({
-						message:
-							'Неверный файл изображения для мобильного устройства. Пожалуйста, загрузите валидное изображение JPEG, PNG или WebP.',
-					})
+				return res.status(400).json({
+					message:
+						'Неверный файл изображения для мобильного устройства. Пожалуйста, загрузите валидное изображение JPEG, PNG или WebP.',
+				})
 			}
 
 			// Генерируем уникальные имена файлов с правильным расширением
@@ -150,12 +144,10 @@ class BannerController {
 			return res.json(banners)
 		} catch (error) {
 			console.error('Error getting banners:', error)
-			return res
-				.status(500)
-				.json({
-					message: 'Ошибка при получении баннеров',
-					error: error.message,
-				})
+			return res.status(500).json({
+				message: 'Ошибка при получении баннеров',
+				error: error.message,
+			})
 		}
 	}
 
@@ -200,12 +192,10 @@ class BannerController {
 
 					// Валидация файла
 					if (!validateImageFile(imgDesktop)) {
-						return res
-							.status(400)
-							.json({
-								message:
-									'Неверный файл изображения для десктопа. Пожалуйста, загрузите валидное изображение JPEG, PNG или WebP.',
-							})
+						return res.status(400).json({
+							message:
+								'Неверный файл изображения для десктопа. Пожалуйста, загрузите валидное изображение JPEG, PNG или WebP.',
+						})
 					}
 
 					const oldDesktopPath = path.resolve(
@@ -234,12 +224,10 @@ class BannerController {
 
 					// Валидация файла
 					if (!validateImageFile(imgMobile)) {
-						return res
-							.status(400)
-							.json({
-								message:
-									'Неверный файл изображения для мобильного устройства. Пожалуйста, загрузите валидное изображение JPEG, PNG или WebP.',
-							})
+						return res.status(400).json({
+							message:
+								'Неверный файл изображения для мобильного устройства. Пожалуйста, загрузите валидное изображение JPEG, PNG или WebP.',
+						})
 					}
 
 					const oldMobilePath = path.resolve(
@@ -272,12 +260,10 @@ class BannerController {
 			return res.json(updatedBanner)
 		} catch (error) {
 			console.error('Error updating banner:', error)
-			return res
-				.status(500)
-				.json({
-					message: 'Ошибка при обновлении баннера',
-					error: error.message,
-				})
+			return res.status(500).json({
+				message: 'Ошибка при обновлении баннера',
+				error: error.message,
+			})
 		}
 	}
 }

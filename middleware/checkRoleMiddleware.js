@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 // Middleware только для проверки админской роли
 module.exports = function(req, res, next) {
 	if (req.method === "OPTIONS") {
-		next();
+		return next();
 	}
 	try {
 		const authHeader = req.headers.authorization;

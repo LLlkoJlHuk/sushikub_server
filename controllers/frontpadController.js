@@ -190,7 +190,7 @@ class FrontpadController {
       }
 
     } catch (error) {
-      console.error('Ошибка при отправке заказа в Frontpad:', error)
+      console.error('Ошибка при отправке заказа в Frontpad:', error.code, error.message)
       
       if (error.code === 'ECONNABORTED') {
         return res.status(408).json({
@@ -264,7 +264,7 @@ class FrontpadController {
       }
 
     } catch (error) {
-      console.error('Ошибка при получении списка товаров:', error)
+      console.error('Ошибка при получении списка товаров:', error.code, error.message)
       return res.status(500).json({
         success: false,
         message: 'Ошибка при получении списка товаров'
@@ -334,7 +334,7 @@ class FrontpadController {
       }
 
     } catch (error) {
-      console.error('Ошибка при получении стоп-листа:', error)
+      console.error('Ошибка при получении стоп-листа:', error.code, error.message)
       return res.status(500).json({
         success: false,
         message: 'Ошибка при получении стоп-листа'

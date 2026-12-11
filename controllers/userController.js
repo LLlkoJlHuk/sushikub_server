@@ -55,7 +55,7 @@ class UserController {
 			// Поиск пользователя (только админ)
 			const user = await User.findOne({where: {login: sanitizedLogin}});
 			if (!user) {
-				return next(ApiError.badRequest('User with this login not found'));
+				return next(ApiError.badRequest('Invalid login or password'));
 			}
 			
 			// Проверяем, что это админ
@@ -66,7 +66,7 @@ class UserController {
 			// Проверка пароля
 			let comparePassword = bcrypt.compareSync(password, user.password);
 			if (!comparePassword) {
-				return next(ApiError.badRequest('Invalid password'));
+				return next(ApiError.badRequest('Invalid login or password'));
 			}
 			
 			// Генерация JWT токена
